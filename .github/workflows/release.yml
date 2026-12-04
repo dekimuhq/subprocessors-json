@@ -46,7 +46,8 @@ jobs:
         run: |
           PKG=$(node -p "require('./package.json').version")
           if npm view "subprocessors-json@$PKG" version >/dev/null 2>&1; then echo "::error::subprocessors-json@$PKG already published"; exit 1; fi
-      - run: npm ci
+      # --ignore-scripts: install scripts never run in the job that holds the publish token. prepublishOnly still runs on publish.
+      - run: npm ci --ignore-scripts
       - name: Publish (public, provenance)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_BOOTSTRAP_TOKEN }}
