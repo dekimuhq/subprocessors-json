@@ -1,6 +1,6 @@
 {
   "name": "subprocessors-json",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An open format for sub-processor lists. Parse, validate and diff subprocessors.json so any tool can watch any vendor.",
   "license": "Apache-2.0",
   "author": "Dekimu",
