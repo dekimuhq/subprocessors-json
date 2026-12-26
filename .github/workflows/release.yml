@@ -6,7 +6,7 @@ name: release · publish to public npm (manual dispatch)
 #
 # Auth: GitHub gives repos created after 2026-07-15 an immutable OIDC subject and
 # npm's trusted-publishing exchange rejects it (npm/cli#9969), so this uses a
-# short-lived granular, publish-only token in NPM_BOOTSTRAP_TOKEN on the
+# short-lived granular, stage-only token (a maintainer approves with 2FA) in NPM_BOOTSTRAP_TOKEN on the
 # `release` environment — set just before the dispatch, deleted after. Re-test
 # OIDC (empty the secret, dispatch) once #9969 closes.
 # Detail: knowledge/public-lib-embargoed-release.md § npmjs auth (monorepo).
@@ -51,4 +51,4 @@ jobs:
       - name: Publish (public, provenance)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_BOOTSTRAP_TOKEN }}
-        run: npm publish --access public --provenance
+        run: npm stage publish --access public --provenance
