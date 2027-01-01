@@ -212,7 +212,7 @@ describe("guarded fetch", () => {
     const calls: string[] = [];
     const f = g.fetch((async (u: unknown) => {
       calls.push(String(u));
-      return String(u).startsWith("https://vercel.com") ? redirect("https://evil.com/landing") : ok();
+      return String(u).startsWith("https://vercel.com/") ? redirect("https://evil.com/landing") : ok();
     }) as typeof fetch);
     const err = await f("https://vercel.com/start").catch((e) => e);
     expect(err).toBeInstanceOf(EgressDenied);
